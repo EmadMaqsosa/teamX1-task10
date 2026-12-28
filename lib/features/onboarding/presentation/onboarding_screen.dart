@@ -55,10 +55,16 @@ class _State extends State<OnboardingScreen> {
             {required double left,
             required double top,
             required double width,
-            double opacity = 1}) =>
+            double opacity = 1,
+            bool underTitle = false}) =>
         Positioned(
-          left: left * box.maxWidth / 375,
-          top: top * box.maxHeight / 812,
+
+          left: underTitle
+              ? box.maxWidth / 2 + (left - 187.5) * k
+              : left * box.maxWidth / 375,
+          top: underTitle
+              ? 330 * box.maxHeight / 812 + (top - 330) * k
+              : top * box.maxHeight / 812,
           child: Opacity(
               opacity: opacity,
               child: SvgPicture.asset('assets/images/$name.svg',
@@ -69,7 +75,7 @@ class _State extends State<OnboardingScreen> {
       0 => [
           doodle('sparkle', left: 57, top: 107, width: 27),
           doodle('smile', left: 260, top: 169, width: 45, opacity: 0.5),
-          doodle('squiggle', left: 113, top: 425, width: 134),
+          doodle('squiggle', left: 113, top: 425, width: 134, underTitle: true),
           doodle('branch', left: 243, top: 554, width: 103, opacity: 0.5),
           doodle('flourish', left: 27, top: 621, width: 83, opacity: 0.5),
         ],
