@@ -6,6 +6,7 @@ import '../../../core/widgets.dart';
 import '../../../core/services/api_service.dart';
 import '../../../features/data/store.dart';
 
+<<<<<<< HEAD
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
   @override
@@ -242,3 +243,17 @@ class _ShopDrawer extends StatelessWidget {
 }
 
 double boxPadding(BuildContext context) { final w = MediaQuery.sizeOf(context).width; return w >= 900 ? 32 : w >= 600 ? 24 : 20; }
+=======
+import 'package:flutter/material.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Text("hhhhhhhhhhhhhh"),
+    );
+  }
+}
+>>>>>>> e77e7802bc64e3455c34de741c90c2295b31d697

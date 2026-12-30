@@ -29,7 +29,11 @@ class CustomBuildTextField extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(
         title,
+<<<<<<< HEAD
         style: AppTextStyle.medium500Size16.copyWith(fontSize: 15)
+=======
+        style: AppTextStyle.medium500Size16
+>>>>>>> e77e7802bc64e3455c34de741c90c2295b31d697
       ),
       const SizedBox(height: 12),
       CustomTextField(
