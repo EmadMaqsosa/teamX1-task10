@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:task10/core/const/constant_data.dart';
 import 'package:task10/core/functions/shoeSnackBar.dart';
 import 'package:task10/core/functions/validation_functions.dart';
+import 'package:task10/core/responsive.dart';
 import 'package:task10/core/services/api_constants.dart';
 import 'package:task10/core/services/shared_preferences_service.dart';
 import 'package:task10/core/utils/app_colors.dart';
@@ -63,6 +64,11 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+      final size = MediaQuery.sizeOf(context);
+
+    final k = screenScale(
+      BoxConstraints.tight(size),
+    );
     return Scaffold(
       backgroundColor: AppColor.white,
       body: SafeArea(
@@ -83,13 +89,13 @@ class _LoginScreenState extends State<LoginScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       StartAuthScreen(),
-                      SizedBox(height: 11.h),
+                      SizedBox(height: 11*k),
                       CustomAddresAuth(
                         title: "Hello Again!",
                         subTitle:
                             "Fill your details or continue with social media",
                       ),
-                      SizedBox(height: 30.h),
+                      SizedBox(height: 30*k),
                       CustomBuildTextField(
                         title: "Email Address",
                         hint: 'xyz@gmail.com',
@@ -98,7 +104,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         validator: (value) =>
                           ValidationFunctions.validateRequired(value, 'name'), ),
                       
-                      SizedBox(height: 30.h),
+                      SizedBox(height: 30*k),
                       CustomBuildTextField(
                         title: "Password",
                         hint: "........",
@@ -115,7 +121,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             isPasswordVisible
                                 ? Icons.visibility_off_outlined
                                 : Icons.visibility_outlined,
-                            size: 15,
+                            size: 15*k,
                             color: AppColor.hintColor,
                           ),
                         ),
@@ -139,7 +145,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                       ),
-                      SizedBox(height: 24.h),
+                      SizedBox(height: 24*k),
                       CustomButton(
                         text: "Sign in",
                         isLoading: isLoading,
@@ -154,7 +160,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 }
                               },
                       ),
-                      SizedBox(height: 24.h),
+                      SizedBox(height: 24*k),
                       CustomSigninWithGoogle(
                         text: "Sign In with Google",
                       ),

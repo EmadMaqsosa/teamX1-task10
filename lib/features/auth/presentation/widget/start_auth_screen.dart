@@ -1,18 +1,38 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:task10/core/responsive.dart';
 import 'package:task10/core/utils/app_colors.dart';
 
 class StartAuthScreen extends StatelessWidget {
   const StartAuthScreen({
     super.key,
+     this.isLogin = false,
   });
-
+final bool isLogin;
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+
+    final k = screenScale(
+      BoxConstraints.tight(size),
+    );
     return CircleAvatar(
-      radius: 22.r,
-      backgroundColor:AppColor.backgrondColor ,
-      child: IconButton(onPressed:(){}, icon:Icon( Icons.arrow_back_ios_new_rounded,size: 10,)));
+      radius: 22*k,
+      backgroundColor:AppColor.backColor ,
+      child: Center(
+        child: IconButton(
+          padding: EdgeInsets.zero,
+                 onPressed: () {
+          if (isLogin) {
+            SystemNavigator.pop();
+          } else {
+            Navigator.maybePop(context);
+          }
+        },
+ icon:Icon( Icons.arrow_back_ios_new_rounded,size: 10*k,
+        color: AppColor.textColor,)),
+      ));
   }
 }

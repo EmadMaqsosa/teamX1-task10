@@ -14,30 +14,29 @@ class CustomSignin extends StatelessWidget {
   final void Function()? onTap;
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-                 padding: const EdgeInsets.only(top: 40,left: 55,right: 50,bottom: 15),
-                 child: RichText(
-                   text: TextSpan(
-                     children: [
-                       TextSpan(
-                         text: title,
-                         style: AppTextStyle.medium500Size16.copyWith(color: AppColor.hintColor)
-                       ),
-                 
-                       TextSpan(
-                        
-                         text: text,
-                         style: AppTextStyle.medium500Size16,
-                          recognizer: TapGestureRecognizer()
-                      ..onTap = onTap
-                       ),
-                     ],
-                   ),
-                 ),
-                 
-               );
-               
-  }
-}
-
+ @override
+Widget build(BuildContext context) {
+  return Padding(
+    padding: const EdgeInsets.only(top: 40, bottom: 15),
+    child: Center(
+      child: RichText(
+        textAlign: TextAlign.center,
+        text: TextSpan(
+          children: [
+            TextSpan(
+              text: title,
+              style: AppTextStyle.medium500Size16.copyWith(
+                color: AppColor.hintColor,
+              ),
+            ),
+            TextSpan(
+              text: text,
+              style: AppTextStyle.medium500Size16,
+              recognizer: TapGestureRecognizer()..onTap = onTap,
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}}

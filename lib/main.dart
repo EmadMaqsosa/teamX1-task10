@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:task10/core/routes/app_routes.dart';
 import 'package:task10/core/services/shared_preferences_service.dart';
+import 'package:task10/features/cart/presentation/cart_screen.dart';
+import 'package:task10/features/favorites/presentation/favorites_screen.dart';
 import 'package:task10/features/onboarding/presentation/onboarding_screen.dart';
 
 Future<void> main() async {
@@ -37,6 +39,7 @@ class MyApp extends StatelessWidget {
           ),
           initialRoute: seenOnboarding ? "signIn" : "/",
           routes: routes,
+         // home: MyCartScreen(),
         );
       },
     );

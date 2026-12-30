@@ -1,7 +1,10 @@
 
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:task10/core/functions/validation_functions.dart';
+import 'package:task10/core/responsive.dart';
 import 'package:task10/core/utils/app_colors.dart';
 import 'package:task10/core/widgets/custom_button.dart';
 import 'package:task10/features/auth/presentation/widget/custom_addres_auth.dart';
@@ -35,6 +38,11 @@ GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
+      final size = MediaQuery.sizeOf(context);
+
+    final k = screenScale(
+      BoxConstraints.tight(size),
+    );
     return  Scaffold(
       backgroundColor: AppColor.white,
       body: SafeArea(child: CustomScrollView(slivers:[ SliverFillRemaining(
@@ -47,20 +55,20 @@ GlobalKey<FormState> formKey = GlobalKey<FormState>();
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 StartAuthScreen(),
-                  SizedBox(height: 11.h,),
+                  SizedBox(height: 11*k,),
                 CustomAddresAuth(title: "Register Account", subTitle: "Fill your details or continue with social media",),
-                SizedBox(height: 30.h,),
+                SizedBox(height: 30*k,),
                  CustomBuildTextField(title:"Your Name" , hint: 'xxxxxxxx',
                 controller: name,
                keyboardType: TextInputType.name,
                validator:(value) =>
                           ValidationFunctions.validateRequired(value, 'name'), ),
-               SizedBox(height: 12.h,),
+               SizedBox(height: 12*k,),
                 CustomBuildTextField(title:"Email Address" , hint: 'xyz@gmail.com',
                 controller: email,
                keyboardType: TextInputType.emailAddress,
                validator: ValidationFunctions.validateEmail, ),
-               SizedBox(height: 20.h,),
+               SizedBox(height: 20*k,),
                CustomBuildTextField(title: "Password", hint: "........",
                controller: password,
                keyboardType: TextInputType.text,
@@ -75,7 +83,7 @@ GlobalKey<FormState> formKey = GlobalKey<FormState>();
                               isPasswordVisible
                                   ? Icons.visibility_off_outlined
                                   : Icons.visibility_outlined,
-                              size: 15,
+                              size: 15*k,
                               color: AppColor.hintColor,
                             ),
                           ),
@@ -86,7 +94,7 @@ GlobalKey<FormState> formKey = GlobalKey<FormState>();
                           ),
                ),
         
-                SizedBox(height: 30.h,),
+                SizedBox(height: 30*k,),
                 CustomButton(text: "Sign up",
                           isLoading: isLoading,
                           onTap: isLoading
@@ -98,8 +106,6 @@ GlobalKey<FormState> formKey = GlobalKey<FormState>();
                                     });
                                       try {
                                       Navigator.pushReplacementNamed(context, 'home');
-                                } catch (e) {
-                                  debugPrint('Login error: $e');
                                 }
                                       finally{
                                       if (mounted) {
@@ -111,9 +117,9 @@ GlobalKey<FormState> formKey = GlobalKey<FormState>();
                                   }
                                 },
                         ),
-                        SizedBox(height: 20.h,),
+                        SizedBox(height: 20*k,),
                        CustomSigninWithGoogle(text: "Sign up with Google",),
-                        Expanded(child: SizedBox(height: 25.h)),
+                        Expanded(child: SizedBox(height: 25*k)),
                          CustomSignin( 
                           title: "Already Have Account? ",
                           text: "Log In",

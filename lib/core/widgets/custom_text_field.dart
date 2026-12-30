@@ -46,14 +46,14 @@ class CustomTextField extends StatelessWidget {
         suffixIcon: suffixIcon,
         prefixIcon: prefixIcon,
         filled: true,
-        fillColor: AppColor.backgrondColor,
+        fillColor: AppColor.backColor,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 14,
           vertical: 16,
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10.r),
-          borderSide: BorderSide(color: AppColor.backgrondColor, width: 1),
+          borderSide: BorderSide(color: AppColor.backColor, width: 1),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10.r),
@@ -61,7 +61,7 @@ class CustomTextField extends StatelessWidget {
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10.r),
-          borderSide: BorderSide(color: AppColor.backgrondColor, width: 1),
+          borderSide: BorderSide(color: AppColor.backColor, width: 1),
         ),
       ),
     );
